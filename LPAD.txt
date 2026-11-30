@@ -1,0 +1,10 @@
+LPAD(chaîne, longueur_voulue, caractère_de_remplissage)
+
+Pourquoi on l'utilise dans votre requêteDans votre table donnees_sur_le_parc_de_vehicules_au_niveau_communal, 
+la colonne COMMUNE_CODE a été importée en nombre entier (int4). Or, en informatique, un nombre entier 
+supprime automatiquement les zéros non significatifs au début 
+(par exemple, 01001 pour L'Abergement-Clémenciat dans l'Ain devient 1001).   Dans le référentiel INSEE (donnees_communes_insee_donnees_communes), le code "COM" est du texte sur 5 caractères ('01001'). 
+Sans LPAD, la jointure entre 1001 et '01001' échouerait.   
+Exemples concrets avec LPAD(p."COMMUNE_CODE"::text, 5, '0')p."COMMUNE_CODE"::text 
+convertit d'abord le nombre en texte.5 impose une longueur finale de 5 caractères.
+'0' indique qu'il faut combler les caractères manquants à gauche avec des zéros 

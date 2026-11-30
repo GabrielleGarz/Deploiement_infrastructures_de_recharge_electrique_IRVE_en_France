@@ -1,0 +1,22 @@
+COALESCE
+
+COALESCE(valeur_1, valeur_2, ..., valeur_n)
+
+COALESCE est une fonction SQL qui renvoie la première valeur non NULL parmi une liste d'arguments 
+évalués de gauche à droite. Si toutes les valeurs passées sont NULL, elle renvoie NULL.
+
+*Pourquoi on l'utilise dans vos requêtes
+En SQL, NULL est contagieux dans les additions et soustractions : si vous faites 10 + NULL, 
+le résultat vaut NULL (et non 10). De plus, lors d'un LEFT JOIN, les colonnes de la table jointe valent NULL pour les communes sans correspondance.
+
+Dans votre requête avec aaa_opendata_rechargeable_2026_09_30 :
+
+COALESCE(p."NB_VP_RECHARGEABLES_EL", 0) + COALESCE(p."NB_VP_RECHARGEABLES_GAZ", 0)
+
+Si NB_VP_RECHARGEABLES_GAZ est NULL pour une commune, COALESCE le remplace temporairement par 0 afin d'additionner proprement les véhicules électriques rechargeables.
+
+Dans votre requête avec donnees_sur_le_parc_de_vehicules_au_niveau_communal :
+
+SUM(COALESCE(p."PARC_2026", 0))
+
+Si certaines lignes ont PARC_2026 à NULL, COALESCE les transforme en 0 avant la somme (même si SUM ignore déjà les NULL, le réflexe est utile dès qu'on fait un calcul ligne à ligne ou une condition > 0).
